@@ -1,5 +1,11 @@
 # Changelog
 
+## Personal — 2026-12-12
+
+- Established the personal branch and shortcut catalogue.
+- Selected the existing device-scoped edition for external Windows keyboards while preserving native MacBook shortcuts.
+- No shortcut engine changes; local installation and verification pending.
+
 ## 0.4.2 — 2026-09-10
 
 - Fixed Windows-key taps, Win+R, and Win+S leaving Spotlight hidden on macOS
