@@ -35,6 +35,10 @@ F1–F12 behavior without relying on a global macOS modifier-key swap.
 > Both editions require macOS 15 or newer and Karabiner-Elements 16 or newer.
 > The downloadable device-scoped edition remains an unsigned GitHub preview.
 
+## Personal fork configuration
+
+This `personal` branch uses the **device-scoped edition**: the built-in MacBook keyboard remains native and enrolled external Windows keyboards receive Windows-style shortcuts. Disable the all-keyboards community rule before installing. See [personal shortcut catalogue](./CUSTOMIZATIONS.md) for preferences, installation and verification status. The `main` branch is reserved for upstream synchronization.
+
 ## Choose an edition
 
 | Edition | Best for | Keyboard scope | Install and recovery |
