@@ -37,7 +37,7 @@ F1–F12 behavior without relying on a global macOS modifier-key swap.
 
 ## Personal fork configuration
 
-This `personal` branch uses the **device-scoped edition**: the built-in MacBook keyboard remains native and enrolled external Windows keyboards receive Windows-style shortcuts. Disable the all-keyboards community rule before installing. See [personal shortcut catalogue](./CUSTOMIZATIONS.md) for preferences, installation and verification status. The `main` branch is reserved for upstream synchronization.
+This `personal` branch uses the **universal community edition** as its baseline. Use a `Windows` Karabiner profile for Windows-style shortcuts on all keyboards and a separate `Mac Native` profile for unmodified macOS shortcuts. Switch profiles instead of enrolling devices. Do not combine the universal rule with the device-scoped installer. See the [personal shortcut catalogue](./CUSTOMIZATIONS.md) for preferences and verification status. Individual shortcut changes will be maintained in the fork's own copy of the community rule; `main` remains reserved for upstream synchronization.
 
 ## Choose an edition
 
