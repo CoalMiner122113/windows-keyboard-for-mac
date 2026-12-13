@@ -1,17 +1,17 @@
 # Personal shortcut catalogue
 
-This branch uses the upstream device-scoped edition. `main` remains an upstream mirror.
+The personal branch uses the upstream **all-keyboards community edition** as its baseline. `main` remains an upstream mirror.
 
 | ID | Action / scope | Upstream default | Personal preference | Implementation | Verification |
 |---|---|---|---|---|---|
-| P001 | Keyboard scope | Choice of all keyboards or selected external keyboards | Native built-in MacBook keyboard; Windows shortcuts on enrolled external Windows keyboards | Existing device-scoped installer; no engine changes | Pending local installation and testing |
+| P001 | Keyboard scope | All keyboards (community edition) | Windows shortcuts on all keyboards when the Windows profile is selected; native macOS shortcuts when the Mac profile is selected | Karabiner profile switching; no device enrollment | Pending local verification |
 
-External Apple, virtual and unrecognized keyboards remain native unless supported and explicitly enrolled. The KVM keyboard must be enrolled using the identifiers reported by Karabiner. Disable the all-keyboards community rule before switching. Do not commit local device identifiers or personal configuration backups.
+This supersedes the device-specific decision of 2026-12-12. No individual shortcut overrides have been requested yet.
 
-## Installation
+## Installation and workflow
 
-Use the personal branch's `install.command` following the [upstream quick start](docs/quick-start.md). Use `add-keyboard.command` for additional external keyboards and `doctor.command` to verify the setup. Test native Command+C, Command+Space and Command+Tab on the built-in keyboard, and Ctrl+C, Win+S and Alt+Tab on the enrolled external keyboard. Keep AltTab uninstalled to avoid conflicts.
+Create two Karabiner profiles, `Windows` and `Mac Native`. Keep the native profile free of Windows rules and modifier swaps. In the Windows profile enable only the universal community rule, not the device-scoped installer. Switch profiles from Karabiner's menu bar. Keep AltTab disabled to avoid overlapping window switchers.
 
-## Future changes
+The baseline importable JSON is [the upstream community rule](https://github.com/pqrs-org/KE-complex_modifications/blob/main/public/json/windows_keyboard_for_mac.json). Before the first individual shortcut change, vendor a pinned copy of that JSON in this fork, preserving attribution, and use the fork-owned copy for subsequent changes. Do not use the device-scoped profile template as an importable rule. Do not commit local device identifiers or private configuration backups.
 
-Record each requested shortcut's native binding, upstream binding, personal binding, rationale, implementation and test status here. Commit the implementation and documentation together. No individual shortcut overrides have been requested yet.
+Record each requested shortcut's native binding, upstream binding, personal binding, rationale, implementation and test status here. Commit implementation and documentation together. Test the Windows profile on both keyboards and confirm native shortcuts in the Mac Native profile.
