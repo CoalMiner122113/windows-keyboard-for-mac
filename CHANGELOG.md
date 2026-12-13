@@ -1,5 +1,11 @@
 # Changelog
 
+## Personal — 2026-12-13
+
+- Replaced the device-scoped preference with the universal community edition.
+- Use separate Karabiner profiles for Windows-style and native Mac shortcuts.
+- No individual shortcut changes yet; local profile verification pending.
+
 ## Personal — 2026-12-12
 
 - Established the personal branch and shortcut catalogue.
