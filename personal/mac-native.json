@@ -846,6 +846,57 @@
               "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
             }
           ]
+        },
+        {
+          "description": "P010: Open or focus Finder",
+          "type": "basic",
+          "from": {
+            "key_code": "e",
+            "modifiers": {
+              "mandatory": [
+                "command"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "software_function": {
+                "open_application": {
+                  "bundle_identifier": "com.apple.finder"
+                }
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            }
+          ]
         }
       ]
     }
