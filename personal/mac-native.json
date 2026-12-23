@@ -2,15 +2,19 @@
   "title": "Personal Mac Native shortcuts",
   "rules": [
     {
-      "description": "Personal Mac Native - word and line deletion",
+      "description": "Personal Mac Native - text editing and navigation",
       "manipulators": [
         {
+          "description": "P002: Delete previous word",
           "type": "basic",
           "from": {
             "key_code": "delete_or_backspace",
             "modifiers": {
               "mandatory": [
                 "command"
+              ],
+              "optional": [
+                "caps_lock"
               ]
             }
           },
@@ -21,15 +25,60 @@
                 "option"
               ]
             }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
           ]
         },
         {
+          "description": "P003: Delete to beginning of line",
           "type": "basic",
           "from": {
             "key_code": "delete_or_backspace",
             "modifiers": {
               "mandatory": [
                 "control"
+              ],
+              "optional": [
+                "caps_lock"
               ]
             }
           },
@@ -39,6 +88,762 @@
               "modifiers": [
                 "command"
               ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P004: Navigate by word",
+          "type": "basic",
+          "from": {
+            "key_code": "left_arrow",
+            "modifiers": {
+              "mandatory": [
+                "command"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P004: Navigate by word",
+          "type": "basic",
+          "from": {
+            "key_code": "right_arrow",
+            "modifiers": {
+              "mandatory": [
+                "command"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P005: Select by word",
+          "type": "basic",
+          "from": {
+            "key_code": "left_arrow",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "option",
+                "shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P005: Select by word",
+          "type": "basic",
+          "from": {
+            "key_code": "right_arrow",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "option",
+                "shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P006: Navigate to line boundary",
+          "type": "basic",
+          "from": {
+            "key_code": "left_arrow",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P006: Navigate to line boundary",
+          "type": "basic",
+          "from": {
+            "key_code": "right_arrow",
+            "modifiers": {
+              "mandatory": [
+                "control"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P007: Select to line boundary",
+          "type": "basic",
+          "from": {
+            "key_code": "left_arrow",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "command",
+                "shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P007: Select to line boundary",
+          "type": "basic",
+          "from": {
+            "key_code": "right_arrow",
+            "modifiers": {
+              "mandatory": [
+                "control",
+                "shift"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "command",
+                "shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P008: Delete next word (Fn+Backspace raw)",
+          "type": "basic",
+          "from": {
+            "key_code": "delete_or_backspace",
+            "modifiers": {
+              "mandatory": [
+                "command",
+                "fn"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "delete_forward",
+              "modifiers": [
+                "option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P008: Delete next word (forward Delete event)",
+          "type": "basic",
+          "from": {
+            "key_code": "delete_forward",
+            "modifiers": {
+              "mandatory": [
+                "command"
+              ],
+              "optional": [
+                "fn",
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "delete_forward",
+              "modifiers": [
+                "option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
+            }
+          ]
+        },
+        {
+          "description": "P009: Redo in text fields",
+          "type": "basic",
+          "from": {
+            "key_code": "y",
+            "modifiers": {
+              "mandatory": [
+                "command"
+              ],
+              "optional": [
+                "caps_lock"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "z",
+              "modifiers": [
+                "command",
+                "shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_unless",
+              "bundle_identifiers": [
+                "^com\\.apple\\.Terminal$",
+                "^com\\.googlecode\\.iterm2$",
+                "^com\\.github\\.wez\\.wezterm$",
+                "^dev\\.warp\\.Warp-Stable$",
+                "^io\\.alacritty$",
+                "^net\\.kovidgoyal\\.kitty$",
+                "^co\\.zeit\\.hyper$",
+                "^com\\.mitchellh\\.ghostty$",
+                "^com\\.microsoft\\.rdc\\.macos$",
+                "^com\\.microsoft\\.windowsapp$",
+                "^com\\.jumpdesktop\\.JumpDesktop$",
+                "^com\\.citrix\\.XenAppViewer$",
+                "^com\\.parallels\\.desktop\\.console$",
+                "^com\\.vmware\\.fusion$",
+                "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                "^com\\.microsoft\\.VSCode(?:Insiders)?$",
+                "^com\\.todesktop\\.230313mzl4w4u92$",
+                "^com\\.jetbrains\\.",
+                "^com\\.apple\\.dt\\.Xcode$",
+                "^com\\.apple\\.finder$"
+              ]
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": 0
+            },
+            {
+              "type": "variable_unless",
+              "name": "accessibility.focused_ui_element.role_string",
+              "value": ""
+            },
+            {
+              "type": "expression_if",
+              "expression": "accessibility.focused_ui_element.role_string like 'AXText*'"
             }
           ]
         }
