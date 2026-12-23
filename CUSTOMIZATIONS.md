@@ -4,11 +4,25 @@ The personal branch uses the upstream **all-keyboards community edition** as its
 
 | ID | Action / scope | Upstream default | Personal preference | Implementation | Verification |
 |---|---|---|---|---|---|
-| P001 | Keyboard scope | All keyboards (community edition) | Windows shortcuts on all keyboards when the Windows profile is selected; native macOS shortcuts when the Mac profile is selected | Karabiner profile switching; no device enrollment | Pending local verification |
+| P001 | Keyboard scope | All keyboards (community edition) | Windows shortcuts on all keyboards when the Windows profile is selected; native macOS shortcuts with personal overrides when the Mac profile is selected | Karabiner profile switching; no device enrollment | Pending local verification |
 | P002 | Mac Native: word deletion | Option+Backspace | Command+Backspace (Option+Backspace retained) | [Native rule](personal/mac-native.json) | Pending local testing |
 | P003 | Mac Native: line deletion | Command+Backspace | Control+Backspace deletes to beginning of line | [Native rule](personal/mac-native.json) | Pending local testing |
+| P004 | Mac Native: Move by word | Option+Left/Right | Command+Left/Right | [Native rule](personal/mac-native.json) | Pending local testing |
+| P005 | Mac Native: Select by word | Option+Shift+Left/Right | Command+Shift+Left/Right | [Native rule](personal/mac-native.json) | Pending local testing |
+| P006 | Mac Native: Move to line boundary | Command+Left/Right | Control+Left/Right | [Native rule](personal/mac-native.json) | Pending local testing |
+| P007 | Mac Native: Select to line boundary | Command+Shift+Left/Right | Control+Shift+Left/Right | [Native rule](personal/mac-native.json) | Pending local testing |
+| P008 | Mac Native: Delete next word | Option+Fn+Backspace | Command+Fn+Backspace (also Command+forward Delete) | [Native rule](personal/mac-native.json) | Pending local testing |
+| P009 | Mac Native: Redo | Command+Shift+Z | Command+Y (text focus only) | [Native rule](personal/mac-native.json) | Pending local testing |
 
 This supersedes the device-specific decision of 2026-12-12. Native profile overrides are maintained separately from the Windows rule.
+
+## Mac Native scope and behavior
+
+Command is the word-level modifier, Control is the line-level modifier, and Shift extends selection. P002–P009 apply only to accessibility-reported text roles (`AXText*`) with a known focus. Karabiner-Elements 16+ and accessibility permissions are required. Finder, known standalone terminals, remote desktop/VM clients, VS Code/Insiders, Cursor, JetBrains IDEs and Xcode are excluded wholesale to protect file actions and integrated terminals. Other apps with missing or non-text accessibility roles pass through natively. The old deletion mappings P002–P003 are now focus-gated too so Command+Backspace still moves Finder items to Trash. Ctrl+Left/Right keeps its Spaces behavior outside the eligible text context; in eligible text it deliberately takes precedence. Command+Y only sends Command+Shift+Z in eligible text contexts; native app-specific Command+Y actions are preserved elsewhere. Actual redo depends on app support. Option word navigation/deletion and standard Command+Shift+Z remain available. The forward-delete rule supports both raw Fn+Backspace and a forward Delete event. Test in TextEdit and a browser input, then in Finder, Terminal, VS Code and on an empty desktop. If an editor lacks accessible text focus, inspect EventViewer > Variables before adding an app-specific rule.
+
+## Install Mac Native overrides
+
+Select the `Mac Native` profile. Download [the personal rule JSON](https://raw.githubusercontent.com/CoalMiner122113/windows-keyboard-for-mac/personal/personal/mac-native.json) to `~/.config/karabiner/assets/complex_modifications/mac-native.json` (or import using Karabiner’s `karabiner://karabiner/assets/complex_modifications/import?url=https://raw.githubusercontent.com/CoalMiner122113/windows-keyboard-for-mac/personal/personal/mac-native.json` URL). Remove only the previous personal Mac Native deletion rule from enabled Complex Modifications, then add the new `Personal Mac Native - text editing and navigation` rule using Add predefined rule. Updating a downloaded asset does not update a previously enabled rule; remove and re-add it after future updates. Do not enable this rule in the Windows profile.
 
 ## Installation and workflow
 
