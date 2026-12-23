@@ -2,6 +2,8 @@
 
 ## Personal — 2026-12-23
 
+- Added P010: Command+E opens or focuses Finder outside protected applications; Finder eject and Windows profile unchanged.
+
 - Added P004–P009: word and line navigation/selection, forward word deletion and Command+Y redo to the Mac Native profile.
 - Scoped P002–P009 to known text focus and excluded Finder, terminals, remote/VM clients and common IDEs with integrated terminals to preserve their native behavior.
 - Documented installation and verification; Windows community rules unchanged. Local macOS testing pending.
