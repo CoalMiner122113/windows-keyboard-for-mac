@@ -13,12 +13,15 @@ The personal branch uses the upstream **all-keyboards community edition** as its
 | P007 | Mac Native: Select to line boundary | Command+Shift+Left/Right | Control+Shift+Left/Right | [Native rule](personal/mac-native.json) | Pending local testing |
 | P008 | Mac Native: Delete next word | Option+Fn+Backspace | Command+Fn+Backspace (also Command+forward Delete) | [Native rule](personal/mac-native.json) | Pending local testing |
 | P009 | Mac Native: Redo | Command+Shift+Z | Command+Y (text focus only) | [Native rule](personal/mac-native.json) | Pending local testing |
+| P010 | Mac Native: Open or focus Finder | App-dependent; Finder uses Command+E to eject | Command+E (except protected apps) | [Native rule](personal/mac-native.json) | Pending local testing |
 
 This supersedes the device-specific decision of 2026-12-12. Native profile overrides are maintained separately from the Windows rule.
 
 ## Mac Native scope and behavior
 
 Command is the word-level modifier, Control is the line-level modifier, and Shift extends selection. P002–P009 apply only to accessibility-reported text roles (`AXText*`) with a known focus. Karabiner-Elements 16+ and accessibility permissions are required. Finder, known standalone terminals, remote desktop/VM clients, VS Code/Insiders, Cursor, JetBrains IDEs and Xcode are excluded wholesale to protect file actions and integrated terminals. Other apps with missing or non-text accessibility roles pass through natively. The old deletion mappings P002–P003 are now focus-gated too so Command+Backspace still moves Finder items to Trash. Ctrl+Left/Right keeps its Spaces behavior outside the eligible text context; in eligible text it deliberately takes precedence. Command+Y only sends Command+Shift+Z in eligible text contexts; native app-specific Command+Y actions are preserved elsewhere. Actual redo depends on app support. Option word navigation/deletion and standard Command+Shift+Z remain available. The forward-delete rule supports both raw Fn+Backspace and a forward Delete event. Test in TextEdit and a browser input, then in Finder, Terminal, VS Code and on an empty desktop. If an editor lacks accessible text focus, inspect EventViewer > Variables before adding an app-specific rule.
+
+P010 is an application-launch shortcut, not text-focus-gated. Command+E opens or focuses Finder using the upstream Win+E application-launch mechanism, outside the same protected app list. Finder (including the desktop when Finder is frontmost) retains Command+E eject; known terminal, remote/VM and IDE shortcuts remain native. In other applications Command+E is deliberately repurposed, even inside text fields. It focuses an existing Finder window rather than guaranteeing a new one. Test from Safari or TextEdit, and confirm Finder's own Command+E is unchanged.
 
 ## Install Mac Native overrides
 
