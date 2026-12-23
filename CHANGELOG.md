@@ -1,5 +1,11 @@
 # Changelog
 
+## Personal — 2026-12-23
+
+- Added P004–P009: word and line navigation/selection, forward word deletion and Command+Y redo to the Mac Native profile.
+- Scoped P002–P009 to known text focus and excluded Finder, terminals, remote/VM clients and common IDEs with integrated terminals to preserve their native behavior.
+- Documented installation and verification; Windows community rules unchanged. Local macOS testing pending.
+
 ## Personal — 2026-12-13
 
 - Replaced the device-scoped preference with the universal community edition.
